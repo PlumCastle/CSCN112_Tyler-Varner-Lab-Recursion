@@ -24,9 +24,9 @@ using namespace std;
 
 // Declare global constants
 const int    F_WIDTH{ 80 },
-H_WIDTH{ 40 },
-Q_WIDTH{ 20 },
-I_WIDTH{ 8 };
+             H_WIDTH{ 40 },
+             Q_WIDTH{ 20 },
+             I_WIDTH{ 8 };
 const string INDENT{ string(I_WIDTH, ' ') };
 
 // Declare enumeration for menu options
@@ -197,10 +197,11 @@ void buildReport(ostream& output, string& asset_name, double& asset_cost, double
 	output << textBlock(vector<string>{"Health Care Options, Inc.", "Depreciation Schedule"});
 
 	// Display asset information
-	output << endl << setw(H_WIDTH) << left << INDENT + INDENT + "Asset Name:" << setw(H_WIDTH) << right << asset_name + INDENT + INDENT;
-	output << endl << setw(H_WIDTH) << left << INDENT + INDENT + "Original cost ($):" << setw(H_WIDTH) << right << dtos(asset_cost) + INDENT + INDENT;
-	output << endl << setw(H_WIDTH) << left << INDENT + INDENT + "Salvage value ($):" << setw(H_WIDTH) << right << dtos(asset_salvage) + INDENT + INDENT;
-	output << endl << setw(H_WIDTH) << left << INDENT + INDENT + "Useful life (years):" << setw(H_WIDTH) << right << to_string(asset_life) + INDENT + INDENT << endl;
+	string INDENT_D = INDENT + INDENT;
+	output << endl << setw(H_WIDTH) << left << INDENT_D + "Asset Name:" << setw(H_WIDTH) << right << asset_name + INDENT_D;
+	output << endl << setw(H_WIDTH) << left << INDENT_D + "Original cost ($):" << setw(H_WIDTH) << right << dtos(asset_cost) + INDENT_D;
+	output << endl << setw(H_WIDTH) << left << INDENT_D + "Salvage value ($):" << setw(H_WIDTH) << right << dtos(asset_salvage) + INDENT_D;
+	output << endl << setw(H_WIDTH) << left << INDENT_D + "Useful life (years):" << setw(H_WIDTH) << right << to_string(asset_life) + INDENT_D << endl;
 
 	// Display depreciation schedule
 	output << endl << INDENT << setw(Q_WIDTH) << left << "Period" << setw(Q_WIDTH) << right << "Depreciation Expense ($)" << setw(Q_WIDTH) << right << "Book Value ($)";
@@ -259,9 +260,9 @@ int main() {
 	// Declare variables
 	string asset_name = "";
 	double asset_cost = 0,
-		asset_salvage = 0;
+		   asset_salvage = 0;
 	int    asset_life = 0,
-		user_selection = 0;
+		   user_selection = 0;
 	bool   asset_defined = false;
 
 	// Main program loop
